@@ -1,0 +1,48 @@
+{
+  "name": "openchamber-google-ai-plan-usage",
+  "version": "0.1.0",
+  "description": "OpenChamber quota provider extension for OpenCode's google-ai-plan (Google AI Ultra) monthly usage",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Vnuchoke/openchamber-google-ai-plan-usage.git"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/build.mjs",
+    "check:bundle": "node scripts/build.mjs --check",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0"
+  },
+  "openchamber": {
+    "apiVersion": 1,
+    "engines": {
+      "openchamber": ">=2.6.0"
+    },
+    "contributes": {
+      "panel": {
+        "id": "google-ai-plan",
+        "name": "Google AI Ultra",
+        "icon": "assets/icon.svg"
+      },
+      "service": {
+        "entry": "service/main.js",
+        "runtime": "host",
+        "provides": [
+          "quota"
+        ]
+      },
+      "quota": {
+        "providers": [
+          "google-ai-plan"
+        ]
+      }
+    }
+  }
+}
