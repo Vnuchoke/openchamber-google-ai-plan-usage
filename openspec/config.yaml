@@ -1,0 +1,19 @@
+schema: spec-driven
+
+context: |
+  OpenSpec artifacts may be written in Russian or English (use Russian unless requested otherwise).
+  Follow Conventional Commits v1.0.0 (conventional-git) for branch names and commit messages; never add AI attribution or Co-authored-by trailers.
+  Use only public Google Generative Language API endpoints (generativelanguage.googleapis.com/v1alpha:getUsagePerUserQuota); never use internal cloudcode-pa/Antigravity APIs, never read private OpenCode credential files directly, and do not request the broad opencode service capability.
+  Keep service/main.js committed as a self-contained ESM bundle with zero runtime dependencies so OpenChamber can install the extension directly from GitHub via git clone without running npm install or a build step.
+
+rules:
+  proposal:
+    - Always state what is out of scope.
+  specs:
+    - Cover OpenChamber's strict quotaProviderSchemasV1 contract and failure/edge cases (missing credential, 401 expired token, empty response body, 0% usage, upstream timeout/errors).
+
+operations:
+  apply:
+    guidance:
+      - Rebuild service/main.js whenever TypeScript sources change and verify the committed bundle stays in sync with src/.
+      - "Use specialized agency-agents subagents when delegating, always specifying an explicit model with provider priority: google-ai-plan, opencode, openrouter (free only), omniroute."
